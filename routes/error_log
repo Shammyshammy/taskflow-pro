@@ -1,0 +1,14 @@
+[26-May-2026 08:10:26 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/infinitystockmar/public_html/routes/admin/plan-routes.php:7
+Stack trace:
+#0 /home/infinitystockmar/public_html/routes/admin/web.php(38): require()
+#1 /home/infinitystockmar/public_html/routes/web.php(23): require('/home/infinitys...')
+#2 {main}
+  thrown in /home/infinitystockmar/public_html/routes/admin/plan-routes.php on line 7
+[26-May-2026 08:10:26 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/infinitystockmar/public_html/routes/api.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/infinitystockmar/public_html/routes/api.php on line 18
+[26-May-2026 08:15:30 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Broadcast" not found in /home/infinitystockmar/public_html/routes/channels.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/infinitystockmar/public_html/routes/channels.php on line 16

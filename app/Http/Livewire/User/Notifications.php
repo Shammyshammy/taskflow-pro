@@ -1,0 +1,63 @@
+<?php
+
+namespace App\Http\Livewire\User;
+
+use App\Models\Notification;
+use App\Services\NotificationService;
+use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\On;
+use Livewire\Component;
+use Livewire\WithPagination;
+
+class Notifications extends Component
+{
+    use WithPagination;
+
+    protected $notificationService;
+
+    #[On('refreshNotifications')]
+    public function refreshList(): void
+    {
+        // Triggers re-render
+    }
+
+    public function boot(NotificationService $notificationService)
+    {
+        $this->notificationService = $notificationService;
+    }
+
+    public function render()
+    {
+        return view('livewire.user.notifications', [
+            'notifications' => Notification::where('user_id', Auth::id())
+                ->orderBy('created_at', 'desc')
+                ->paginate(10)
+        ]);
+    }
+
+    public function markAsRead($id)
+    {
+        $notification = Notification::find($id);
+
+        if ($notification && $notification->user_id === Auth::id()) {
+            $this->notificationService->markAsRead($id);
+            $this->dispatch('notificationMarkedAsRead');
+        }
+    }
+
+    public function markAllAsRead()
+    {
+        $this->notificationService->markAllAsReadForUser(Auth::id());
+        $this->dispatch('allNotificationsMarkedAsRead');
+    }
+
+    public function deleteNotification($id)
+    {
+        $notification = Notification::find($id);
+
+        if ($notification && $notification->user_id === Auth::id()) {
+            $this->notificationService->deleteNotification($id);
+            $this->dispatch('notificationDeleted');
+        }
+    }
+}

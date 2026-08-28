@@ -1,0 +1,4 @@
+[26-May-2026 08:15:41 UTC] PHP Fatal error:  Uncaught Error: Interface "Laravel\Jetstream\Contracts\DeletesUsers" not found in /home/infinitystockmar/public_html/app/Actions/Jetstream/DeleteUser.php:12
+Stack trace:
+#0 {main}
+  thrown in /home/infinitystockmar/public_html/app/Actions/Jetstream/DeleteUser.php on line 12
