@@ -63,3 +63,15 @@ php artisan migrate --seed
 
 # 7. Start the development server
 php artisan serve
+
+
+
+## 📸 Screenshots
+
+| Page | Screenshot |
+|------|------------|
+| Dashboard | ![Dashboard](screenshots/dashboard.png) |
+| Projects | ![Projects](screenshots/projects.png) |
+| Tasks | ![Tasks](screenshots/tasks.png) |
+| Team Members | ![Team Members](screenshots/team.png) |
+| Login | ![Login](screenshots/login.png) |
